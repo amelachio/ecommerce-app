@@ -1,5 +1,7 @@
 package com.app.ecommerce.service;
 
+import com.app.ecommerce.dto.ProductRequest;
+import com.app.ecommerce.dto.ProductResponse;
 import com.app.ecommerce.entity.Category;
 import com.app.ecommerce.entity.Product;
 import com.app.ecommerce.repository.CategoryRepository;
@@ -20,15 +22,28 @@ public class ProductService {
         this.categoryRepository = categoryRepository;
     }
 
-    public List<Product> getAllProducts() {
-        return productRepository.findAll();
+    public List<ProductResponse> getAllProducts() {
+        return productRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
-    public Product createProduct(Product product) {
-        Long categoryId = product.getCategory().getId();
-        Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new RuntimeException("Category not found: " + categoryId));
+    public ProductResponse createProduct(ProductRequest request) {
+        Category category = categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new RuntimeException("Category not found: " + request.categoryId()));
+
+        Product product = new Product();
+        product.setName(request.name());
+        product.setDescription(request.description());
+        product.setPrice(request.price());
         product.setCategory(category);
-        return productRepository.save(product);
+
+        return toResponse(productRepository.save(product));
+    }
+
+    private ProductResponse toResponse(Product p) {
+        return new ProductResponse(p.getId(), p.getName(), p.getDescription(),
+                p.getPrice(), p.getCategory().getId(), p.getCategory().getName());
     }
 }

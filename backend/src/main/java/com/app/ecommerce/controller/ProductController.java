@@ -1,6 +1,7 @@
 package com.app.ecommerce.controller;
 
-import com.app.ecommerce.entity.Product;
+import com.app.ecommerce.dto.ProductRequest;
+import com.app.ecommerce.dto.ProductResponse;
 import com.app.ecommerce.service.ProductService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,12 +18,12 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAll() {
+    public List<ProductResponse> getAll() {
         return productService.getAllProducts();
     }
 
     @PostMapping
-    public Product create(@RequestBody Product product) {
-        return productService.createProduct(product);
+    public ProductResponse create(@RequestBody ProductRequest request) {
+        return productService.createProduct(request);
     }
 }
