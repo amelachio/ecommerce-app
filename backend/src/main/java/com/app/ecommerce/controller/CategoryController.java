@@ -25,4 +25,9 @@ public class CategoryController {
     public Category create(@RequestBody Category category) {
         return categoryService.createCategory(category);
     }
+
+    @PutMapping("/{id}")
+    public Category update(@PathVariable Long id, @RequestBody Category request) {
+    return categoryService.updateCategory(id, request);
+}
 }

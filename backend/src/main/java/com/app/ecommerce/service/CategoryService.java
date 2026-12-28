@@ -22,4 +22,14 @@ public class CategoryService {
     public Category createCategory(Category category) {
         return categoryRepository.save(category);
     }
+
+    public Category updateCategory(Long id, Category request) {
+    Category category = categoryRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Category not found: " + id));
+
+    category.setName(request.getName());
+    category.setDescription(request.getDescription());
+
+    return categoryRepository.save(category);
+}
 }
