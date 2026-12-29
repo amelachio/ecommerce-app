@@ -22,6 +22,11 @@ public class ProductController {
         return productService.getAllProducts();
     }
 
+    @GetMapping("/{id}")
+    public ProductResponse getOne(@PathVariable Long id) {
+        return productService.getProduct(id);
+    }
+
     @PostMapping
     public ProductResponse create(@RequestBody ProductRequest request) {
         return productService.createProduct(request);

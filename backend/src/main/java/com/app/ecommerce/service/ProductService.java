@@ -29,6 +29,12 @@ public class ProductService {
                 .toList();
     }
 
+    public ProductResponse getProduct(Long id) {
+        return productRepository.findById(id)
+                .map(this::toResponse)
+                .orElseThrow(() -> new RuntimeException("Product not found: " + id));
+   }
+
     public ProductResponse createProduct(ProductRequest request) {
         Category category = categoryRepository.findById(request.categoryId())
                 .orElseThrow(() -> new RuntimeException("Category not found: " + request.categoryId()));

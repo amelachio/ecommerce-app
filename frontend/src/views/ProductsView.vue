@@ -22,6 +22,7 @@ onMounted(async () => {
           <th>Description</th>
           <th>Prix</th>
           <th>Catégorie</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -30,6 +31,7 @@ onMounted(async () => {
           <td>{{ product.description }}</td>
           <td>{{ product.price }}</td>
           <td>{{ product.categoryName }}</td>
+          <td><RouterLink :to="`/products/${product.id}/edit`">Modifier</RouterLink></td>
         </tr>
       </tbody>
     </table>
