@@ -9,6 +9,20 @@ onMounted(async () => {
   const response = await fetch(`${API_URL}/products`)
   products.value = await response.json()
 })
+
+async function deleteProduct(product) {
+  if (!confirm(`Supprimer ${product.name} ?`)) return
+
+  const response = await fetch(`${API_URL}/products/${product.id}`, { method: 'DELETE' })
+
+  if (!response.ok) {
+    alert("Le produit n'a pas pu être supprimé")
+    return
+  }
+
+  products.value = products.value.filter((p) => p.id !== product.id)
+}
+
 </script>
 
 <template>
@@ -31,7 +45,8 @@ onMounted(async () => {
           <td>{{ product.description }}</td>
           <td>{{ product.price }}</td>
           <td>{{ product.categoryName }}</td>
-          <td><RouterLink :to="`/products/${product.id}/edit`">Modifier</RouterLink></td>
+          <td><RouterLink :to="`/products/${product.id}/edit`">Modifier</RouterLink>
+              <button type="button" @click="deleteProduct(product)">Supprimer</button></td>
         </tr>
       </tbody>
     </table>
@@ -49,4 +64,9 @@ td {
   border-bottom: 1px solid #ddd;
   text-align: left;
 }
+
+button {
+  margin-left: 12px;
+}
+
 </style>

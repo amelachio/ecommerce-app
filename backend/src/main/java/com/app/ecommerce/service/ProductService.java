@@ -63,6 +63,10 @@ public class ProductService {
         return toResponse(productRepository.save(product));
     }
 
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
+
     private ProductResponse toResponse(Product p) {
         return new ProductResponse(p.getId(), p.getName(), p.getDescription(),
                 p.getPrice(), p.getCategory().getId(), p.getCategory().getName());

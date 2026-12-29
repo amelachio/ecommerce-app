@@ -44,6 +44,25 @@ async function saveCategory() {
   resetForm()
   await loadCategories()
 }
+
+async function deleteCategory(category) {
+  if (!confirm(`Supprimer ${category.name} ?`)) return
+
+  const response = await fetch(`${API_URL}/${category.id}`, { method: 'DELETE' })
+
+  if (response.status === 409) {
+    alert('Cette catégorie contient des produits. Supprime-les ou déplace-les avant.')
+    return
+  }
+  if (!response.ok) {
+    alert("La catégorie n'a pas pu être supprimée")
+    return
+  }
+
+  if (editingId.value === category.id) resetForm()
+  await loadCategories()
+}
+
 </script>
 
 <template>
@@ -59,6 +78,7 @@ async function saveCategory() {
       <li v-for="category in categories" :key="category.id">
         {{ category.name }} : {{ category.description }}
         <button type="button" @click="startEdit(category)">Modifier</button>
+        <button type="button" @click="deleteCategory(category)">Supprimer</button>
       </li>
     </ul>
   </main>

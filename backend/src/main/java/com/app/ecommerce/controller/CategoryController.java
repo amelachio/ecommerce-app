@@ -28,6 +28,11 @@ public class CategoryController {
 
     @PutMapping("/{id}")
     public Category update(@PathVariable Long id, @RequestBody Category request) {
-    return categoryService.updateCategory(id, request);
-}
+        return categoryService.updateCategory(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable Long id) {
+        categoryService.deleteCategory(id);
+    }
 }
