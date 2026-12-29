@@ -26,4 +26,9 @@ public class ProductController {
     public ProductResponse create(@RequestBody ProductRequest request) {
         return productService.createProduct(request);
     }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(@PathVariable Long id, @RequestBody ProductRequest request) {
+        return productService.updateProduct(id, request);
+    }
 }
